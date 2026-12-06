@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Job Application</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #071b3b, #164e83);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #123b67;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #183b60;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 5px rgba(23,105,170,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #123f70;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #087bc1;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 7px;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>JOB APPLICATION</h1>
+            <p>Complete the form below to apply for a job opportunity.</p>
+        </div>
+
+        <form id="applicationForm">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Your Age</label>
+                <input type="number" id="age"
+                    placeholder="Enter your age"
+                    min="1" max="120" required>
+            </div>
+
+            <div class="form-group">
+                <label for="position">Job Position</label>
+                <select id="position" required>
+                    <option value="">Select a position</option>
+                    <option value="Web Developer">Web Developer</option>
+                    <option value="Accountant">Accountant</option>
+                    <option value="Manager">Manager</option>
+                    <option value="Secretary">Secretary</option>
+                </select>
+            </div>
+
+            <button type="submit">Submit Application</button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <div class="footer">
+            © 2026 Job Application System | All Rights Reserved
+        </div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("applicationForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let age = Number(document.getElementById("age").value);
+            let position = document.getElementById("position").value;
+
+            let message = document.getElementById("message");
+
+            if (age < 18) {
+
+                message.style.display = "block";
+                message.style.background = "#ffe0e0";
+                message.style.color = "#b00020";
+                message.innerHTML =
+                    "Sorry " + name + ", you are not eligible for this job because you must be at least 18 years old.";
+
+            } else {
+
+                message.style.display = "block";
+                message.style.background = "#d9fbe5";
+                message.style.color = "#087a38";
+                message.innerHTML =
+                    "Congratulations " + name +
+                    "! Your application for " + position +
+                    " has been successfully submitted. We will contact you at " +
+                    email + ".";
+
+                form.reset();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
